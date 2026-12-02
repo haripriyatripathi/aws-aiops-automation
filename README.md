@@ -1,160 +1,186 @@
-# DevOps + AIOps 
+
+# aws cloud-native devops & aiops platform
+
+**end-to-end microservices deployment on aws using docker, kubernetes, terraform, github actions, argocd, prometheus, grafana, and amazon bedrock.**
+
+## project overview
+
+this project implements a cloud-native e-commerce microservices platform with an integrated aiops assistant.
+
+it covers:
+
+- containerization and local orchestration using docker and docker compose.
+- aws infrastructure provisioning using terraform.
+- kubernetes deployment on amazon eks.
+- ci/cd automation using github actions.
+- gitops-based deployment management using argocd and kustomize.
+- metrics collection and visualization using prometheus and grafana.
+- log forwarding to amazon cloudwatch using aws fluent bit.
+- ai-assisted incident investigation using amazon bedrock agents and aws lambda.
+
+the platform consists of a boutique e-commerce application and an ai-powered sre assistant named **kira**.
+
 ---
 
-# Cloud-Native DevOps & AIOps Platform on AWS
+## repository structure
 
-### End-to-End Kubernetes Deployment, GitOps, CI/CD, Observability, and AI-Powered Incident Response with Amazon Bedrock
-
----
-
-# 📖 Project Overview
-
-This project demonstrates a complete **production-grade DevOps, Cloud, and AIOps implementation** for deploying and operating a cloud-native **boutique e-commerce microservices application** on **Amazon Web Services (AWS)**.
-
-The repository covers the entire application lifecycle—from local development with **Docker**, infrastructure provisioning using **Terraform**, Kubernetes deployment on **Amazon EKS**, automated **CI/CD pipelines**, **GitOps-based continuous delivery**, and a comprehensive **observability platform**. It further extends into **AIOps** by integrating an intelligent SRE assistant named **Kira**, powered by **Amazon Bedrock Agents**, to automate production incident investigation and root cause analysis.
-
-The infrastructure follows modern DevOps best practices, including **Infrastructure as Code (IaC)**, containerization, Kubernetes orchestration, GitOps workflows, centralized monitoring, log aggregation, distributed tracing, and AI-assisted operational intelligence. Together, these components simulate the architecture and operational practices used by modern cloud-native engineering teams.
-
----
-
-## Repository Structure
-
-```
-DevOps-Practice-Guide/
+```text
+aws-aiops-automation/
+├── aiops-assistant/
+│   ├── lambda/
+│   ├── schemas/
+│   ├── app.py
+│   └── readme.md
 ├── cloude/
-│   └── claude-setup.md            # Claude Code + MCP server setup
+│   └── claude-setup.md
 ├── deployment/
-│   ├── README.md                  # EKS deployment guide 
-│   ├── boutique-microservices/    # The application (7 services)
-│   ├── Infrastructure/            # Terraform for AWS provisioning
-│   └── aiops-assistant/           # Bedrock Agent — Kira 
-|   ├──gitops/
-│   ├── argo-cd.yml                # ArgoCD Application manifest
-│   ├── kustomization.yml          # Kustomize entry point
-│   └── k8s/                       # All Kubernetes manifests
-└── .github/
-    └── workflows/ci.yml           # GitHub Actions CI pipeline
+│   ├── boutique-microservices/
+│   ├── infrastructure/
+│   ├── gitops/
+│   │   ├── k8s/
+│   │   ├── argo-cd.yml
+│   │   └── kustomization.yml
+│   └── readme.md
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .gitignore
+└── readme.md
 ```
 
 ---
 
-## Tech Stack
+## technology stack
 
-| Layer | Technology |
-|-------|-----------|
-| Application | React, Node.js, PostgreSQL |
-| Containers | Docker, Docker Compose |
-| Orchestration | Kubernetes (AWS EKS) |
-| Infrastructure | Terraform |
-| CI/CD | GitHub Actions |
-| GitOps | ArgoCD + Kustomize |
-| Monitoring | Prometheus + Grafana |
-| Log Forwarding | AWS Fluent Bit → CloudWatch |
-| AIOps | AWS Bedrock Agent (Kira) |
-| AI Assistant | Claude Code + MCP Servers |
-
-
-# Boutique Microservices — Deployment Guide
-
-This guide walks through the full deployment of the **boutique e-commerce application** — from running it locally with **Docker**, to provisioning **AWS infrastructure** with **Terraform**, to running it on **Kubernetes** with a full **CI/CD pipeline**, **GitOps**, and **observability stack**.
-
+| layer | technologies |
+|---|---|
+| application | react, node.js, postgresql |
+| containerization | docker, docker compose |
+| orchestration | kubernetes, amazon eks |
+| infrastructure as code | terraform |
+| ci/cd | github actions |
+| gitops | argocd, kustomize |
+| monitoring | prometheus, grafana |
+| logging | aws fluent bit, amazon cloudwatch |
+| aiops | amazon bedrock agents, aws lambda |
+| development tools | claude code, mcp servers |
 
 ---
-## Architecture
+
+# boutique microservices — deployment
+
+## overview
+
+a containerized e-commerce application composed of independent frontend and backend services. the deployment workflow covers local docker execution, aws infrastructure provisioning, kubernetes orchestration, ci/cd, gitops, and observability.
+
+## architecture
 
 <p align="center">
   <img src="/deployment/images/workflow0.png" width="850">
 </p>
 
 ---
+
 <p align="center">
   <img src="/deployment/images/workflow2.png" width="850">
 </p>
 
 ---
+
 <p align="center">
   <img src="/deployment/images/workflow3.png" width="850">
 </p>
 
 ---
+
 <p align="center">
   <img src="/deployment/images/workflow4.png" width="850">
 </p>
 
 ---
+
 <p align="center">
   <img src="/deployment/images/workflow5.png" width="850">
 </p>
 
 ---
-| Service | Port | Role |
-|---------|------|------|
-| Frontend | 3000 | React UI |
-| Gateway | 3001 | Routes all client requests to backend services |
-| Auth | 3002 | Login and registration |
-| Product Service | 3003 | Product catalog and inventory |
-| Order Service | 3004 | Cart and checkout |
-| Orders | 3005 | Order history and management |
-| User Service | 3006 | User profiles and account management |
-| PostgreSQL | 5432 | Stores auth_db, products_db, orders_db, users_db |
-| Prometheus | 9090 | Metrics collection |
-| Grafana | 8080 | Metrics dashboards |
+
+## application services
+
+| service | port | responsibility |
+|---|---:|---|
+| frontend | 3000 | react application |
+| api gateway | 3001 | routes client requests to backend services |
+| auth service | 3002 | authentication and registration |
+| product service | 3003 | product catalog and inventory |
+| order service | 3004 | cart and checkout |
+| orders service | 3005 | order management and history |
+| user service | 3006 | user profiles and accounts |
+| postgresql | 5432 | persistent application data |
+| prometheus | 9090 | metrics collection |
+| grafana | 3007 | metrics dashboards |
 
 ---
 
-# 🤖 AIOps Assistant — Kira
+# aiops assistant — kira
 
-## **An AI-Powered Site Reliability Engineering (SRE) Assistant Built with Amazon Bedrock Agents**
+## ai-powered incident investigation
 
-### Diagnose production incidents in seconds using **Amazon Bedrock Agents**, **AWS Lambda**, **Amazon CloudWatch**, **Prometheus**, **Amazon EKS**, and **Streamlit**.
+kira is an ai-assisted sre tool built with **amazon bedrock agents** and **aws lambda**. it provides a natural-language interface for retrieving infrastructure health, application logs, and operational metrics.
+
+engineers can investigate operational issues using queries such as:
+
+- why are users receiving http 503 errors?
+- which pods are unhealthy?
+- is cpu utilization increasing?
+- what errors are appearing in application logs?
+
+## interface
 
 <p align="center">
-  <img src="/aiops-assistant/images/kira (2).png" alt="Kira - AI AIOps Assistant" width="850">
+  <img src="/aiops-assistant/images/kira (2).png" alt="kira - ai aiops assistant" width="850">
 </p>
 
 <p align="center">
-  <img src="/aiops-assistant/images/kira (1).png" alt="Kira - AI AIOps Assistant" width="850">
+  <img src="/aiops-assistant/images/kira (1).png" alt="kira - ai aiops assistant" width="850">
 </p>
----
-
-# 📖 Overview
-
-**Kira** is an **AI-powered AIOps and Site Reliability Engineering (SRE) assistant** that helps DevOps engineers investigate production incidents through natural language conversations.
-
-Instead of manually navigating multiple AWS consoles, querying CloudWatch Logs, writing PromQL queries, or inspecting Kubernetes resources, engineers can simply ask questions such as:
-
-* *Why are users receiving HTTP 503 errors?*
-* *Is CPU usage increasing across the cluster?*
-* *Which pods are unhealthy?*
-* *What is causing the service outage?*
-
-Kira orchestrates **Amazon Bedrock Agents** with multiple AWS Lambda action groups to automatically collect operational data from **Amazon CloudWatch Logs**, **Prometheus metrics**, and **Amazon EKS cluster health**. It correlates this information to identify probable root causes, provide supporting evidence, and recommend actionable remediation steps.
 
 ---
 
-## ✨ Key Features
+## capabilities
 
-* 🤖 AI-powered incident diagnosis using Amazon Bedrock Agents
-* 📊 Retrieve infrastructure metrics directly from Prometheus
-* 📜 Search and analyze CloudWatch Logs automatically
-* ☸️ Monitor Amazon EKS cluster, node groups, and pod health
-* 🔍 Correlate logs, metrics, and cluster status for root cause analysis
-* 💡 Generate remediation recommendations with supporting evidence
----
+- natural-language incident investigation through amazon bedrock agents.
+- cloudwatch log retrieval and analysis.
+- prometheus metric queries.
+- eks cluster, node group, and pod health retrieval.
+- correlation of operational data to identify probable incident causes.
+- evidence-based findings and remediation recommendations.
 
 <p align="center">
-  <img src="/aiops-assistant/images/architecture.png" alt="Kira - AI AIOps Assistant" width="850">
+  <img src="/aiops-assistant/images/architecture.png" alt="kira - ai aiops assistant" width="850">
 </p>
 
-## Architecture
+## architecture
 
+```text
+streamlit interface (app.py)
+          |
+          v
+amazon bedrock agent (kira)
+          |
+          +---- fetch_logs
+          |       |
+          |       +---- amazon cloudwatch logs
+          |
+          +---- fetch_metrics
+          |       |
+          |       +---- prometheus
+          |
+          +---- fetch_service_health
+                  |
+                  +---- amazon eks
+                  +---- node groups
+                  +---- pod health
 ```
-Streamlit UI (app.py)
-      │
-      ▼
-Bedrock Agent (Kira)
-      │
-      ├── fetch_logs         → CloudWatch Logs
-      ├── fetch_metrics      → Prometheus (ELB endpoint)
-      └── fetch_service_health → EKS cluster + node groups
-```
+
+the bedrock agent invokes lambda action groups to retrieve operational data from the configured monitoring and infrastructure services.
